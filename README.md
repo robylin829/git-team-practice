@@ -8,7 +8,7 @@
 
 ## 從這裡開始
 
-**30 分鐘試教**可直接使用[學生講義](teaching/student.md)，從自己的工作分支提出一個真實 PR。[授課者講稿](teaching/rehearsal.md)提供完整課程安排、逐段台詞、助教追問與驗收方法。兩份都是可分別匯入 HackMD 的 Markdown 原檔。
+**30 分鐘一對一試教**依[學生講義](teaching/student.md)操作。講師先示範從本機提交到開 PR，再由助教跟著指示親手做一次。[授課者講稿](teaching/rehearsal.md)附逐段台詞、助教追問與驗收方式。兩份都是可匯入 HackMD 的 Markdown 原檔。
 
 1. 閱讀 [環境準備與登入](docs/00-環境準備.md)，完成 Git、GitHub CLI 與 GitHub 帳號準備。
 2. 按順序執行 [學生操作手冊](docs/01-學生操作手冊.md)，每段都附目的、指令及驗收。
