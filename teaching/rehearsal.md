@@ -1,255 +1,197 @@
 # Git / GitHub 助教試教講稿
-## 從本機提交到第一個 PR
+## 用 VS Code 從本機提交做到第一個 PR
 
-**試教設定**　30 分鐘。你先在示範庫做完一輪，接著把操作交給助教。助教在另一個實作庫依序操作，最後出示自己的提交與 Open PR。這份講稿跟著新版學生講義的 Step 1–4 走。[對照學生講義](https://github.com/robylin829/git-team-practice/blob/main/teaching/student.md)
+**30 分鐘一對一試教。** 你先用 VS Code 的圖形介面完成開分支、寫檔、暫存、提交與推送，再到 GitHub 網頁開 PR。助教看完一輪後，在另一個實作庫照同樣的順序跟做。學生講義的 Step 1–4 用來對照指令，也可作為備援。[學生講義](https://github.com/robylin829/git-team-practice/blob/main/teaching/student.md)
 
-## 課前準備
+## 課前準備（不計入 30 分鐘）
 
-- 開好投影片、學生講義、示範庫的 PowerShell 7、示範庫 GitHub 頁面的 `main`。把終端機字體放大，讓助教看得清楚 `+` 與短 SHA。[HackMD 投影片原稿](https://github.com/robylin829/git-team-practice/blob/main/teaching/slides.md)
-- 示範庫與實作庫都先在 GitHub 建庫、clone 到本機，推上基準 `main`。確認 `task-status.txt` 為 `todo`，而且還沒有 `status-guide.txt` 與 `feat/task-status`。[課前準備](https://github.com/robylin829/git-team-practice/blob/main/teaching/prepare.md)
-- 各用一台電腦時，兩人各自登入對應的帳號。共用一台時，課前開好分別位在示範庫和實作庫的兩個 PowerShell 視窗，由已登入的教學帳號操作兩個庫。交棒時先用 `git remote -v` 確認切到實作庫。
-- 留一份彩排完成的 PR 畫面，以便遇到網路問題時練判讀。彩排和正式演示分開用庫。
+- **先建庫、clone、推上起始檔。** 講師與助教各準備一個私有練習庫與本機資料夾。兩邊都留在乾淨的 `main`，確認 GitHub 有值為 `todo` 的 `task-status.txt`。工作分支 `feat/task-status` 和 `status-guide.txt` 留到試教才建立。[課前完整操作](https://github.com/robylin829/git-team-practice/blob/main/teaching/prepare.md)
+- 裝好 VS Code、Git，預先設定提交署名並確認 GitHub 推送權限。用 **File → Open Folder** 開啟已 clone 的資料夾，按 `Ctrl+Shift+G` 開 **Source Control**，確認左下角顯示 `main`。先開好相對應的 GitHub 庫頁面。
+- 共用一台電腦時，各用一個 VS Code 視窗開示範庫和實作庫。交棒時先核對資料夾名稱及遠端 `origin`。彩排另用一個庫，並保留一張完成的 PR 畫面，以備連線中斷。
+- 先開好 HackMD 的 VS Code 圖形操作投影片。需要說明入口時先指畫面，再切到 VS Code 操作。[VS Code 圖形操作投影片](https://hackmd.io/@robylin/ryWaJr3JQg#/8)
 
 ## 30 分鐘流程
 
-| 時間 | 誰操作 | 對照講義 | 到這段結束時 |
+| 時間 | 誰操作 | 小目標 | 到這段結束時 |
 | --- | --- | --- | --- |
-| 0–3 分 | 你提問，助教回答 | 案例與示範概念 | 助教說出一個完成條件，預測 commit 後 GitHub 的畫面。 |
-| 3–11 分 | 你完整示範 | 先看示範 | 走完寫檔、暫存、提交、推送、開 PR。 |
-| 11–14 分 | 助教跟做 | Step 1／4 | 在工作分支寫好三行內容。 |
-| 14–18 分 | 助教跟做 | Step 2／4 | 找到 `+done`，完成提交並記下短 SHA。 |
-| 18–22 分 | 助教跟做 | Step 3／4 | 在 GitHub 工作分支核對自己的短 SHA。 |
-| 22–27 分 | 助教跟做 | Step 4／4 | 開 Open PR，指出新增的完成條件。 |
-| 27–30 分 | 助教回答，你回饋 | 離場題 | 說出如何更新同一個 PR，並找到驗證位置。 |
-
----
+| 0–3 分 | 你提問，助教回答 | 說出一個驗收條件 | 助教說出一個完成條件，預測 commit 後的 GitHub 畫面。 |
+| 3–11 分 | 你完整示範 | 看懂從分支到 PR | 3–9 分用 VS Code，9–11 分在 GitHub 開 PR。 |
+| 11–14 分 | 助教用 VS Code | 建立工作分支 | 在自己的工作分支寫好三行內容。 |
+| 14–18 分 | 助教用 VS Code | 確認要提交的改動 | 在暫存差異找到新增的 done，提交並記下短 SHA。 |
+| 18–22 分 | 助教用 VS Code 推送 | 核對遠端提交 | 到 GitHub 工作分支找到同一筆提交。 |
+| 22–27 分 | 助教用 GitHub 網頁 | 讀出 PR 的改動 | 開出 Open PR，從 Files changed 指出完成條件。 |
+| 27–30 分 | 助教回答，你回饋 | 說出下一步 | 說出如何把下一筆提交送到同一個 PR。 |
 
 ## 0–3 分｜開場與預測
 
-先投影「到底要交哪一版？」讓助教看四個檔名。問他能否從名稱確認哪一版補了圖片來源，再切到「這次練習的任務」。
+**你說**
+
+> 「小組說『報告好了』，你要看誰檢查過什麼，才敢交？等一下我會先在 VS Code 跑一遍。請先猜，我按完 Commit，重新整理 GitHub，會看到新分支嗎？」
+
+**你展示**
+
+用報告檔名的投影片開場。接著顯示 GitHub 的 `main` 和 `todo`，讓助教回答一個可查驗的條件和一個預測。先記下他的答案，推送前後再核對。
+
+## 3–11 分｜你先完整示範一輪
+
+### 3–5 分｜VS Code 開分支、寫檔
 
 **你說**
 
-> 「小組有人說報告『好了』。如果今天要交，你會先確認誰檢查過什麼？例如，確認簡報中的圖片都有來源，就是一項可以檢查的條件。今天我們用三行文字訂出進度，讓其他人能在 GitHub 看懂這個規則。」
->
-> 「等一下我先做一遍，你只要看畫面。先猜一下，我在電腦上做完 commit，重新整理 GitHub，分支選單會看到什麼？」
+> 「左下角現在是 main。我先開一條工作分支，讓進度規則留在這條分支上。最後一行寫清楚：圖片來源核對完成，才算 done。」
 
-**畫面與停點**
+**你操作**
 
-先顯示 GitHub 的 `main` 和 `task-status.txt` 的 `todo`。停十秒，請助教說一個完成條件和一個預測。在白板記下「commit 後，GitHub 看得到工作分支嗎？」留到推送前後各驗一次。
+1. 點左下角的 **main → Create new branch…**，輸入 `feat/task-status`。指給助教看左下角的名稱已切換。
+2. 從 Explorer 新建 `status-guide.txt`，寫好三行並按 `Ctrl+S`。指給助教看 Source Control 的 **Changes** 裡出現檔案，`U` 代表尚未追蹤。
 
----
-
-## 3–11 分｜你示範完整一輪
-
-### 3–5 分｜建立分支與說明檔
-
-**你說**
-
-> 「畫面上的 main 是目前採用的版本。我要提出一個新規則，先建立 feat/task-status 工作分支。現在在這條分支寫三種進度。done 這一行寫的是『已核對簡報中的圖片來源』。這次只新增進度說明。」
-
-**你做**
-
-回到示範庫終端機，貼上講義 Step 1 的兩個區塊。
-
-```powershell
-git switch -c feat/task-status
-git branch --show-current
-```
-
-```powershell
-@'
+```text
 todo：已列出報告工作，還沒開始處理。
 doing：已開始蒐集資料或撰寫初稿。
 done：已核對簡報中的圖片來源。
-'@ | Set-Content -LiteralPath status-guide.txt -Encoding utf8
-Get-Content -LiteralPath status-guide.txt
-git status --short
 ```
 
-指給助教看 `feat/task-status`、三行檔案和 `?? status-guide.txt`。說「兩個問號是 Git 發現一個還沒追蹤的檔案」。
-
-### 5–7 分｜檢查暫存差異，再提交
+### 5–7 分｜VS Code 看差異、暫存、提交
 
 **你說**
 
-> 「add 把這個檔案目前的內容選進下一筆提交。先看差異，這裡的加號表示新增行。看到 +done，而且只有這一個檔案，我就可以提交。提交訊息寫出為什麼要有這三種進度。」
+> 「我先看檔案內容。點檔案旁的加號，等同 git add。接著在 Staged Changes 看到的內容，才會進這筆 Commit。」
 
-**你做**
+**你操作**
 
-先停在差異頁，指到檔名和 `+done`，再貼第二個區塊。
+1. 在 **Changes** 點檔名確認文字，按檔案旁的 **＋**。再點 **Staged Changes** 裡的同一檔，指出新增的 `done`，確認待提交只有這個檔案。
+2. 在訊息欄輸入「定義三種進度，讓組員能判斷報告是否完成」，按 **Commit**。在 **Source Control Graph** 找到這筆記錄。需要顯示短 SHA 時，在 VS Code 的終端機跑一次 `git log -1 --oneline`。
+3. 刷新 GitHub 的分支選單，確認還找不到 `feat/task-status`。停在這裡，請助教對照開場的預測。
 
-```powershell
-git add -- status-guide.txt
-git --no-pager diff --staged
-```
-
-```powershell
-git commit -m '定義三種進度，讓組員能判斷報告是否完成'
-git log -1 --oneline
-```
-
-把示範的短 SHA 記下來。回網頁重新整理，打開分支選單，指給助教看 `feat/task-status` 還沒出現。
-
-> 「電腦已經有這筆提交。剛才的工作分支現在只在本機，接著看哪個動作會讓它出現在 GitHub。」
-
-### 7–9 分｜推送並查證
+### 7–9 分｜VS Code 推送，GitHub 查證
 
 **你說**
 
-> 「現在把工作分支推送到 origin。請注意我用同一個短 SHA 查證。找到它之後，我會再切回 main 比較。」
+> 「剛才的 Commit 已經存在電腦。現在按 Publish Branch，把這一條分支送到先前設定的 GitHub 庫。」
 
-**你做**
+**你操作**
 
-```powershell
-git push -u origin feat/task-status
-gh repo view --web
-```
+在 **Source Control** 按 **Publish Branch**。若出現遠端選單，選 `origin`。重新整理 GitHub，在分支選單切到 `feat/task-status`，從檔案清單上方的 **Commits** 找到剛才的短 SHA，再看說明檔。切回 `main` 給助教比較。
 
-在 GitHub 選 `feat/task-status`，開啟 `status-guide.txt` 並找到相同短 SHA。切回 `main`，展示檔案清單。回應開場的預測。
-
-> 「剛才 commit 時，GitHub 還找不到這條分支。push 後我們找到相同的提交。切回 main，原本的檔案清單還在。」
-
-### 9–11 分｜開 PR，讀新增的那一行
+### 9–11 分｜GitHub 網頁開 PR
 
 **你說**
 
-> 「我想把工作分支的改動提議合進 main。head 是提供改動的 feat/task-status，base 是接收改動的 main。我先開 PR，這樣就能在 Files changed 檢查差異。」
+> 「現在組員看得到分支了。我要把這個改動提議合入 main。來源是 feat/task-status，接收的是 main。」
 
-**你做**
+**你操作**
 
-```powershell
-gh pr create --base main --head feat/task-status --title '請確認小組的進度定義' --body '補上 todo、doing、done 三種進度。請在 Files changed 檢查完成條件。'
-gh pr view feat/task-status --web
-```
+1. 在工作分支頁點 **Compare & pull request**。若沒有提示，從 **Pull requests → New pull request** 進入。
+2. 確認 **base: main**、**compare: feat/task-status**，輸入標題「請確認小組的進度定義」和一句改動原因，再按 **Create pull request**。
+3. 到 **Files changed** 指出新增的 `done`。口述「圖片來源核對完才算完成」，讓 PR 停在 **Open**。
 
-讓助教看到 Open 狀態與合併方向。點 **Files changed**，指著新增的 `done`，示範如何口述：「這一行表示，簡報中的圖片來源核對完才算完成。」停在 Open PR。
+## 11–27 分｜交棒，助教自己跟做
 
----
+你在旁邊依序給指示。每段先讓助教自己找到按鈕並說出結果，卡住時再指他要看的位置。
 
-## 11–14 分｜交棒，助教做 Step 1
+### 11–14 分｜Step 1，開分支、寫檔
 
 **你說**
 
-> 「我示範完了。現在換你操作，我在旁邊讀指示。先開實作庫的終端機，用 git remote -v 念出你要操作的庫。接著做 Step 1，確認工作分支，再整段貼上寫檔區塊。第三句可以照範例，或換成你能查驗的條件。」
+> 「換你操作。請先念出你的實作資料夾，確認左下角是 main。點分支名稱開 feat/task-status，再從 Explorer 建立 status-guide.txt。最後一句可以用範例，或換成你能檢查的條件。」
 
 **助教做，你看**
 
-讓助教自己輸入指令。確認 `origin` 指向實作庫，再看他切出 `feat/task-status`、寫出三行並讀到 `?? status-guide.txt`。
+確認左下角顯示 `feat/task-status`，他已存下三行內容，並能在 **Changes** 找到 `status-guide.txt`。還沒看到檔案時，先問「你有存檔嗎？現在開的是哪個資料夾？」
 
-**卡住時的提示**
-
-> 「先用 git branch --show-current 看現在在哪一條分支。貼多行指令時，從 @' 到結尾一起貼。」
-
----
-
-## 14–18 分｜助教做 Step 2，先停在差異
+### 14–18 分｜Step 2，檢查再提交
 
 **你說**
 
-> 「先 add，再看 staged diff。暫停一下，請用游標指出哪一行在說完成條件。你看到要提交的是哪個檔案？確認後再 commit，記下你自己的短 SHA。現在刷新 GitHub 的分支清單，工作分支出現了嗎？」
+> 「先點開檔案看內容。請按這個檔案旁的加號，接著在 Staged Changes 指給我看，哪一行定義了完成條件？確認後寫理由，按 Commit。」
 
 **助教做，你看**
 
-先看助教找出唯一的變更檔 `status-guide.txt` 和 `+done`，再看他提交、記下短 SHA。請他在推送前說出本機有提交、遠端分支還沒出現。
+助教說出這筆只會提交說明檔，提交後在 **Source Control Graph** 找到記錄，用 `git log -1 --oneline` 記下自己的短 SHA。他先刷新 GitHub，說出為何還沒看到工作分支。若暫存後又改寫檔案，引導他重新按 **＋** 並核對暫存差異。
 
-**卡住時的提示**
-
-> 「如果你 add 後又改過文字，重新 add 一次，再讀差異。短 SHA 在 git log 那一行左側。」
-
----
-
-## 18–22 分｜助教做 Step 3，用短 SHA 核對
+### 18–22 分｜Step 3，推送並比對
 
 **你說**
 
-> 「請推送 feat/task-status，再開你的 GitHub 頁面。從分支選單切到工作分支，找新檔和剛才那個短 SHA。切回 main 比較。哪個動作讓 GitHub 看得到這筆提交？」
+> 「請按 Publish Branch，再到自己的 GitHub 庫切到工作分支。把剛才的短 SHA 跟網頁上那筆比對。切回 main 時，你看見什麼？」
 
 **助教做，你看**
 
-助教自己操作終端機和瀏覽器。核對他找到的是自己的工作分支與 SHA，並能說出剛才執行了 `push`。
+助教完成首次推送，找到相同 SHA，並指出工作分支有說明檔。若找不到，先核對網頁上的庫和分支，以及 VS Code 左下角的分支名稱。
 
-**卡住時的提示**
-
-> 「先念一次網頁上的儲存庫名稱和分支名，再跟 git remote -v 的結果比對。看看你現在選的是 main 還是工作分支。」
-
----
-
-## 22–27 分｜助教做 Step 4，開 PR 並解讀
+### 22–27 分｜Step 4，開 PR、指出改動
 
 **你說**
 
-> 「你要從哪一條分支把改動提議合進哪一條？說完才貼開 PR 的指令。打開後先核對 Open、head 和 base，再切到 Files changed。請指著 done 用自己的話說，報告完成前要檢查什麼。」
+> 「請在 GitHub 開 PR。先說從哪一條分支合到哪一條，再核對 base 和 compare。打開 Files changed，指著 done 用自己的話說，你會怎麼確認報告可以交？」
 
 **助教做，你看**
 
-助教自己開 PR，出示 head 為 `feat/task-status`、base 為 `main`，再指到新增的 `done`。用他的實際文字給一句回饋。
-
-> 「你有核對來源和目的地，也能在差異中指出完成條件。這個 PR 可以留著，下一筆改動還能接在同一條分支上。」
-
-**卡住時的提示**
-
-> 「如果指令說這條分支已有 PR，就用 gh pr view feat/task-status --web 開原本那一個。」
-
----
+助教親手開出 **Open** PR，核對方向並說出完成條件。你依他實際寫的內容給一句回饋。若找不到黃色提示，指他進 **Pull requests → New pull request**，先選 base `main`、compare `feat/task-status`。
 
 ## 27–30 分｜驗收與離場題
 
-**27–28 分**　核對助教出示的三個證據：提交短 SHA、Open PR、Files changed 裡新增的 `done`。
+**27–28 分**　核對短 SHA、Open PR 和 **Files changed** 新增的 `done`。
 
 **28–29 分，你問**
 
-> 「隔天你改了 done，也在同一條工作分支做了第二筆 commit。原 PR 還是舊句子。你下一個指令是什麼？去哪裡確認？」
+> 「隔天你在同一條分支又按了一次 Commit，但原本的 PR 仍顯示舊句子。你要點哪個按鈕？去哪裡驗證？」
 
-等助教說完再回饋。答到在同一條工作分支 `git push`，回原 PR 的 **Commits** 或 **Files changed** 查更新，就通過。
+預期助教回答在 **Source Control → … → Push** 上傳，或執行 `git push`，再回同一個 PR 的 **Commits** 或 **Files changed** 核對新改動。
 
-**29–30 分**　若助教只說「刷新網頁」，追問「新版現在在哪裡？哪個動作會把它送上 GitHub？」等他補答。答完整就用這分鐘回應助教的設計追問。
+**29–30 分**　給一句回饋。若只答刷新頁面，追問「新版目前存在哪裡？」留時間讓助教補答或提問。
 
-## 時間或操作卡關
+## 卡住時用哪個備援？
 
-| 情況 | 當下處理 |
+| 狀況 | 先處理哪一步 |
 | --- | --- |
-| 實作庫登入或權限出錯 | 先用 `gh auth status` 和 `git remote -v` 核對。兩分鐘仍卡住，切到預備好的實作庫，讓助教接著操作。 |
-| 網路中斷 | 保留助教的本機提交，用彩排畫面練判讀。連線恢復後補做推送和 PR，屆時再核對遠端成果。 |
-| 示範拖到第 11 分鐘 | 縮短網頁切換和講解。交棒後可直接沿用三行範例，留下助教親手操作與離場題的時間。 |
-| 助教途中問教學設計 | 用下方問答的一至兩句回應，指回當段要看的證據，再接回操作。 |
+| Source Control 沒看到練習庫 | 確認 **File → Open Folder** 選的是 clone 下來的資料夾，用 `git status --short --branch` 核對。 |
+| VS Code 的操作入口不好找 | 只切換當前步驟到學生講義的指令。先看現在的分支、暫存和推送進度，再繼續。 |
+| 登入或推送卡住 | 先核對 GitHub 帳號與 `git remote -v`；連線中斷時保留本機提交，用彩排畫面練判讀，恢復後補做遠端操作。 |
+| 示範時間不足 | 直接沿用三行文字範例，縮短切換畫面的講解。保留助教自己的操作與離場題。 |
 
-## 附錄｜助教可能追問與答法
+## 助教可能追問與答法
 
-**1. 為什麼課前就安裝工具與登入？**  
-Git 記錄本機版本，GitHub CLI 用指令連到 GitHub。課前先確認兩個庫都能推送，這 30 分鐘才有時間觀察本機提交如何變成遠端提案。
+**1. 為什麼建庫和 clone 放課前？**  
+先讓兩邊從相同狀態開始。30 分鐘留給版本控制、遠端查證及助教跟做。
 
 **2. 為什麼從「報告好了」開始？**  
-這是助教熟悉的情境。他先提出一個可以查驗的條件，接下來可以在暫存差異、遠端檔案和 PR 追蹤同一行。
+助教先提出一個可查驗的條件，接著能在本機差異和 PR 追蹤同一行。
 
-**3. 為什麼先完整示範，再交給助教操作？**  
-先看一遍，初學者知道每個指令會接到哪個畫面。第二輪讓助教親手做，我從他讀到的分支、差異和 SHA 判斷要提示哪一步。
+**3. 為什麼先完整示範，再交給助教？**  
+先把每個按鈕和操作結果連在一起。助教接手後能從自己的畫面判斷下一步，我也能看到他卡在哪裡。
 
 **4. 為什麼用兩個練習庫？**  
-示範時會建立工作分支與 PR。助教用另一個乾淨的實作庫，可以從相同的基準跑完一輪，並留下他這次操作產生的證據。
+示範會留下分支和 PR。另開一個實作庫，助教可以從相同基準走完一輪。
 
-**5. 只改一個文字檔，為什麼還要開分支？**  
-main 是共同基準，工作分支記錄提案。推送後切換兩條分支，助教能親眼看到新檔出現在哪裡。
+**5. 改一個文字檔，為什麼還要開分支？**  
+讓 main 保留共同基準，工作分支記錄提案。推送後可以直接切換分支比對。
 
-**6. 為什麼 add 後要看 staged diff？**  
-add 選入的是當下的檔案內容。staged diff 讓助教在提交前確認只有預期的檔案和文字。add 後再改檔，就要重新選入新版。
+**6. 為什麼按 ＋ 之後還要看 Staged Changes？**  
+加號選入當下的版本。再看一次暫存差異，可以確認提交會收進正確的檔案與那一行。
 
 **7. 為什麼 commit 後、push 後都回 GitHub 看？**  
-先從 git log 找到本機提交，再確認 GitHub 分支選單還沒有工作分支。推送後才切到遠端工作分支，用同一個短 SHA 驗證 GitHub 收到了這筆提交。
+前一次看工作分支還在本機，後一次用相同短 SHA 驗證已送上遠端。
 
-**8. 為什麼開 PR 前要先說 head 和 base？**  
-這是提案的方向。head 提供改動，base 接收改動。助教能自己說出來源和目的地，再從網頁核對方向。
+**8. 為什麼開 PR 前要先說來源和目標？**  
+compare 是提供改動的工作分支，base 是準備接收改動的 main。先說出方向再送出，可避免開錯目標。
 
-**9. 只有一位助教，怎麼確認他會看 PR？**  
-助教自己開 PR，從 Files changed 找出 `done` 並口述條件。我看他的畫面核對，當場給一句具體回饋。
+**9. 只有一位助教，怎麼驗收他會讀 PR？**  
+請他自己指出 Files changed 的 done 並口述完成條件。我看他的操作畫面回饋。
 
-**10. 為什麼試教停在 Open PR？**  
-本段要驗收的是會建立提案、讀懂差異。Open PR 已可檢查這兩項，也可以作為之後修改或正式審查的起點。
+**10. 為什麼停在 Open PR？**  
+試教的成果是能提出提案並讀懂差異。這個 PR 也能接續用來練審查和合併。
 
-**11. 怎麼確認他學會了？**  
-先看他能否出示自己的短 SHA、Open PR 和新增行，再用第二筆提交考他能不能說出 push 和查證位置。第一項是操作成果，第二項是換情境後的判斷。
+**11. 怎麼知道他理解了？**  
+先看他實際做出的 SHA、PR 和差異，再用第二筆提交的情境問他該按什麼和如何查證。
 
-**12. 為什麼把 restore、revert 和正式 Review 放在延伸課？**  
-先讓助教完成一次本機到遠端的流程，後續才有具體的提交與 PR 可以拿來練回復、修正及審查。
+**12. 為什麼 restore、revert 和正式 Review 放在延伸課？**  
+先做出一筆本機提交和一個遠端提案，下一段就能用這些紀錄練習回復、修正和審查。
 
-[原 HackMD Git／GitHub 教材](https://hackmd.io/UNOduc7MTTiZYFzy9pgdsw)
+**13. 為什麼用 VS Code 操作，講義仍保留指令？**  
+介面讓初學者看得到檔案從 Changes 進入 Staged Changes。指令是同一個 Git 動作的對照，也能在找不到按鈕時接著做。
+
+**14. Publish Branch、Push、Sync Changes 有何差別？**  
+Publish Branch 首次把工作分支送到原有遠端並設定追蹤。Push 上傳後續提交。Sync Changes 先拉取再推送，會多一個整合遠端變更的動作。
+
+[VS Code 原始碼控制](https://code.visualstudio.com/docs/sourcecontrol/overview) · [暫存與提交](https://code.visualstudio.com/docs/sourcecontrol/staging-commits) · [Publish Branch、Push 與 Sync](https://code.visualstudio.com/docs/sourcecontrol/repos-remotes) · [GitHub 建立 PR](https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/creating-a-pull-request)
