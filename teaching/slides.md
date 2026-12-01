@@ -1,21 +1,48 @@
 ---
-title: Git 與 GitHub｜追蹤小組報告的修改
+title: Git 與 GitHub｜哪一版才是最新版？
 type: slide
 slideOptions:
   theme: white
-  transition: slide
+  transition: fade
   slideNumber: true
 ---
 
 # Git 與 GitHub
 
-## 追蹤小組報告的修改
+### 哪一版才是最新版？
 
-從一個文字檔到第一個 Pull Request
+校園改善提案｜30 分鐘一對一試教
 
 ---
 
-## 到底要交哪一版？
+## 課前準備
+
+1. 在 GitHub 建立含 README 的私有庫。
+2. 從 **Code → HTTPS** 複製網址，用 `git clone` 取回本機副本。
+3. 推送起始檔，確認 GitHub 的 `main` 讀得到 `todo`。
+
+[建庫、clone 與起始檔指令](https://github.com/robylin829/git-team-practice/blob/main/teaching/prepare.md)
+
+---
+
+## 你剛寫完第一版報告
+
+```text
+校園改善提案.docx  ← 初稿
+```
+
+----
+
+## 同學補了圖片
+
+```text
+校園改善提案.docx
+校園改善提案_補圖.docx  ← 新版
+```
+
+----
+
+## 交件前，資料夾變成這樣
 
 ```text
 校園改善提案.docx
@@ -24,61 +51,73 @@ slideOptions:
 校園改善提案_final_小組版.docx
 ```
 
-**你怎麼確認哪一版補了圖片來源？**
+**哪一版核對過圖片來源？你怎麼查？**
 
 ----
 
-## 這次練習的任務
+## 只看檔名，很難回答
 
-小組正在準備校園改善提案。
+如果每次修改都留一筆紀錄，就可以查：
 
-有人說報告「好了」。你想確認哪件事做完了？
-
-> 先把三種進度寫成大家都能檢查的條件。
-
-[專案任務與驗收](https://github.com/robylin829/git-team-practice/blob/main/PROJECT.md)
+- 這一版改了哪幾行？
+- 為什麼要改？
+- 同學在 GitHub 看得到哪一版？
 
 ---
 
-## Git 和 GitHub 放了什麼？
+## Git 與 GitHub 各做什麼？
 
-| Git | GitHub |
-| --- | --- |
-| 在電腦記錄版本和差異 | 在網路上保存已推送的分支 |
-| 用提交編號追蹤改動 | 讓組員在 PR 裡讀差異、討論 |
+- **Git** 在本機記錄改了什麼、為什麼改。
+- **GitHub** 讓組員看得到上傳的版本，並在 PR 裡討論修改。
 
-今天用文字檔練習。看得出版本差異就能開始。
+這次用 `status-guide.txt` 訂出能檢查的完成條件。
 
 ----
 
-## 版本會經過哪些地方？
+## 改動現在在哪裡？
 
 ```text
-檔案 ──add──> 暫存區 ──commit──> 本機版本
-                               │
-                              push
-                               ↓
-                        GitHub 工作分支
+檔案   ── add ──> 暫存區
+暫存區 ─ commit ─> 本機提交
+本機   ── push ──> GitHub 工作分支
 ```
 
-每一站都可以用指令或網頁檢查。
+PR 用來比較工作分支與 `main`，提出合併。
 
 ---
 
-## 示範｜基準與工作分支
+## 今天會用到的指令
 
-`main` 是小組目前採用的版本。
+1. `git clone`　把練習庫抓到電腦（課前）
+2. `git status`　看分支和檔案狀態
+3. `git switch -c`　開工作分支
+4. `git add`、`git diff --staged`　選入並檢查改動
+5. `git commit`、`git log`　留下版本、找到短 SHA
+6. `git push`　把分支送上 GitHub
+7. `gh pr create`　提出合併請求
+
+----
+
+## 先看我做一次
+
+**0–11 分｜開場與示範**　新增三行進度定義，把修改送成一個 PR。
+
+看畫面上的分支、`+done` 和短 SHA。等我示範完，再換你操作。
+
+---
+
+## 開一條分支來寫規則
 
 ```powershell
 git switch -c feat/task-status
 git branch --show-current
 ```
 
-工作分支用來記錄我們要提出的規則。
+現在應顯示 `feat/task-status`。`main` 留著原來的進度。
 
 ----
 
-## 示範｜寫下三種進度
+## 寫進度說明
 
 `status-guide.txt`
 
@@ -88,152 +127,132 @@ doing：已開始蒐集資料或撰寫初稿。
 done：已核對簡報中的圖片來源。
 ```
 
-看到 `?? status-guide.txt`，表示 Git 找到一個新檔。
+**你會怎麼確認 done？**
+
+[可直接貼上的寫檔指令](https://github.com/robylin829/git-team-practice/blob/main/teaching/student.md)
 
 ----
 
-## 示範｜先看差異，再提交
+## Git 有看到新檔嗎？
+
+```powershell
+git status --short
+```
+
+```text
+?? status-guide.txt
+```
+
+兩個問號表示新檔還沒被 Git 追蹤。
+
+----
+
+## 看下一筆要存什麼
 
 ```powershell
 git add -- status-guide.txt
 git --no-pager diff --staged
 ```
 
-找到 **+done**。這就是下一筆提交要收進的內容。
+在差異中找到 **+done**。
+
+----
+
+## 記下這次修改
 
 ```powershell
 git commit -m '定義三種進度，讓組員能判斷報告是否完成'
 git log -1 --oneline
 ```
 
-把短 SHA 記下來。
+記下最左邊的短 SHA。稍後用這個編號找同一筆提交。
 
 ----
 
-## 暫停預測
+## 先猜一下
 
-### commit 完成了。
+### 我已經 commit 了。
 
-重新整理 GitHub，找得到工作分支嗎？
+現在重新整理 GitHub，你找得到這條工作分支嗎？
 
-先猜，再打開分支選單核對。
+---
 
-----
-
-## 示範｜推送同一筆提交
+## 推送後，再看一次
 
 ```powershell
 git push -u origin feat/task-status
 gh repo view --web
 ```
 
-1. 在工作分支開新檔，比對短 SHA。
-2. 切回 `main`，比較檔案清單。
+1. 在 GitHub 選工作分支，核對同一個短 SHA。
+2. 切回 `main`，看看哪一邊有說明檔。
 
 ----
 
-## 示範｜把修改送成一個 PR
+## 要把修改提議合到哪裡？
 
-| 誰提供改動 | 誰接收改動 |
-| --- | --- |
-| head：`feat/task-status` | base：`main` |
+**head**　提出修改的 `feat/task-status`
 
-開啟 PR 後，到 **Files changed** 找到 `done`。
+**base**　接收修改的 `main`
 
-你能從這行看出報告何時可以交嗎？
+```powershell
+gh pr create --base main --head feat/task-status `
+  --title '請確認小組的進度定義' `
+  --body '補上 todo、doing、done 三種進度。請在 Files changed 檢查完成條件。'
+gh pr view feat/task-status --web
+```
+
+----
+
+## 別人要去哪裡看改了什麼？
+
+1. 找到你的 **Open** PR。
+2. 點 **Files changed**。
+3. 指到新增的 `done`，說出報告何時算完成。
 
 ---
 
-## 換你操作
+## 換你做一次
 
-### 在你的實作庫做一次
+**11–27 分｜助教跟做**
 
-**11–27 分**　請用你的終端機和 GitHub 頁面。
+先確認 `origin` 是你的實作庫。依序做到：
 
-[跟著四個實作步驟](https://github.com/robylin829/git-team-practice/blob/main/teaching/student.md)
+1. 開工作分支，寫三行進度。
+2. 看暫存差異，提交並記下短 SHA。
+3. 推送，去 GitHub 核對。
+4. 開 PR，讀出你的改動。
 
-----
-
-## Step 1　工作分支與三行說明
-
-確認分支是 `feat/task-status`。
-
-讀出你的 `done`。你寫的是一件看得出有沒有完成的事嗎？
-
-----
-
-## Step 2　差異與短 SHA
-
-`add` 後先看 staged diff。指出 **+done**，確認後再提交。
-
-用 `git log -1 --oneline` 記下短 SHA。
-
-----
-
-## Step 3　從 GitHub 查證
-
-推送工作分支。打開新檔，對照你的短 SHA。
-
-**哪一個動作讓 GitHub 找到了它？**
-
-----
-
-## Step 4　第一個 Open PR
-
-1. 核對工作分支與 `main` 的方向。
-2. 到 **Files changed** 指出新增的 `done`。
-3. 和講師說明這一行的驗收條件。
+[學生講義與全部指令](https://github.com/robylin829/git-team-practice/blob/main/teaching/student.md)
 
 ---
 
 ## 離場題
 
-你又做了一筆 commit，原本的 PR 還是舊句子。
+**27–30 分｜出示結果**
 
-**下一個指令是什麼？你要在哪裡確認？**
+你又存了一筆 commit，原 PR 還是舊句子。
 
-出示你的 **短 SHA、Open PR、Files changed**。
+**下一個指令是什麼？到哪裡驗證？**
+
+最後出示 **短 SHA、Open PR、Files changed 的新增行**。
 
 ---
 
-## 課前 Demo｜在 GitHub 開一個自己的庫
-
-1. 新建 **Private** 儲存庫並加入 README。
-2. 在 GitHub 的 **Code** 選 **HTTPS**，複製網址。
-3. 到終端機抓一份本機副本。
-
-[課前建立與 clone 的完整指令](https://github.com/robylin829/git-team-practice/blob/main/teaching/prepare.md)
-
-----
-
-## clone 讓本機接上 GitHub
-
-```powershell
-git clone "$labRepoUrl" "$labFolder"
-Set-Location -LiteralPath $labFolder
-git remote -v
-```
-
-變數由課前指令設定。以 `origin` 網址確認這是你的練習庫。
-
-----
-
-## 接續課程｜合併後更新本機
+## 合併後怎麼取得最新版？
 
 ```powershell
 git switch main
 git pull --ff-only origin main
 ```
 
-PR 合併後執行，再看 `main` 上是否出現說明檔。
-
-課後還可以在同一個專案練習 `restore`、`revert` 和同儕 Review。
+這是正式課的延伸。回到本機的 `main`，找新合進來的檔案。
 
 ---
 
-## 參考與教材
+## 課程資料
 
-- [參考簡報：資訊之芽 Git](https://hackmd.io/@VLvbo_-_QjqwJnUcuKdxSQ/ByuWMfQO2#/0/1)
-- [專案教材庫](https://github.com/robylin829/git-team-practice)
-- [Git 官方文件：clone](https://git-scm.com/docs/git-clone)
-- [HackMD 投影片模式](https://hackmd.io/s/how-to-create-slide-deck-tw)
+- [專案任務與驗收](https://github.com/robylin829/git-team-practice/blob/main/PROJECT.md)
+- [試教講稿與助教問答](https://github.com/robylin829/git-team-practice/blob/main/teaching/rehearsal.md)
+- [Git 官方手冊](https://git-scm.com/docs)
+- [參考簡報：資訊之芽 Git & GitHub](https://hackmd.io/@-TyNLpH6RM-50upth1_LeQ/BkEB1J_rc#/8/2)
