@@ -13,9 +13,9 @@
 
 ## 課前準備
 
-安裝 Git 和 GitHub CLI（`gh`），登入 GitHub。依手冊上傳第一筆基準提交到自己的私有練習庫。講師使用另一個庫示範，你在實作庫完成同一個流程。
+安裝 Git 和 GitHub CLI（`gh`），登入 GitHub。先建立自己的私有儲存庫，clone 到電腦，再把提案的起始檔提交並推上 `main`。講師使用另一個庫示範，你在實作庫完成同一個流程。
 
-[環境準備與登入](https://github.com/robylin829/git-team-practice/blob/main/docs/00-環境準備.md) · [建立基準與遠端儲存庫（第 1、2 關）](https://github.com/robylin829/git-team-practice/blob/main/docs/01-學生操作手冊.md)
+[課前建庫、clone 與基準指令](https://github.com/robylin829/git-team-practice/blob/main/teaching/prepare.md) · [專案任務](https://github.com/robylin829/git-team-practice/blob/main/PROJECT.md)
 
 在練習資料夾執行：
 

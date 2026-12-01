@@ -10,7 +10,7 @@
 - 自己已合併的 PR 網址：
 - 同學核准自己 PR 的 Review 網址：
 - 自己在同學 PR 留下的 Review 網址：
-- 第一筆 Commit SHA：
+- 加入起始檔的基準 Commit SHA：
 - 狀態說明 Commit SHA：
 - BROKEN Commit SHA：
 - Revert Commit SHA：

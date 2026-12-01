@@ -5,8 +5,8 @@
 
 ## 課前準備
 
-- 開好三個畫面：學生講義、示範庫的 PowerShell 7、示範庫 GitHub 頁面的 `main`。把終端機字體放大，讓助教看得清楚 `+` 與短 SHA。
-- 示範庫和實作庫各有一個本機資料夾。兩邊都先登入、推上基準 `main`、確認 `task-status.txt` 為 `todo`，而且還沒有 `status-guide.txt` 與 `feat/task-status`。課前用學生講義的準備指令檢查。
+- 開好投影片、學生講義、示範庫的 PowerShell 7、示範庫 GitHub 頁面的 `main`。把終端機字體放大，讓助教看得清楚 `+` 與短 SHA。[HackMD 投影片原稿](https://github.com/robylin829/git-team-practice/blob/main/teaching/slides.md)
+- 示範庫與實作庫都先在 GitHub 建庫、clone 到本機，推上基準 `main`。確認 `task-status.txt` 為 `todo`，而且還沒有 `status-guide.txt` 與 `feat/task-status`。[課前準備](https://github.com/robylin829/git-team-practice/blob/main/teaching/prepare.md)
 - 各用一台電腦時，兩人各自登入對應的帳號。共用一台時，課前開好分別位在示範庫和實作庫的兩個 PowerShell 視窗，由已登入的教學帳號操作兩個庫。交棒時先用 `git remote -v` 確認切到實作庫。
 - 留一份彩排完成的 PR 畫面，以便遇到網路問題時練判讀。彩排和正式演示分開用庫。
 
@@ -25,6 +25,8 @@
 ---
 
 ## 0–3 分｜開場與預測
+
+先投影「到底要交哪一版？」讓助教看四個檔名。問他能否從名稱確認哪一版補了圖片來源，再切到「這次練習的任務」。
 
 **你說**
 
